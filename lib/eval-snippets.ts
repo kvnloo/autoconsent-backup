@@ -309,6 +309,16 @@ export const snippets = {
     EVAL_TESTCMP_STEP: () => !!document.querySelector('#reject-all'),
     EVAL_TESTCMP_0: () => window.results.results[0] === 'button_clicked',
     EVAL_TESTCMP_COSMETIC_0: () => window.results.results[0] === 'banner_hidden',
+    EVAL_TRANSCEND_SHOWN: () => {
+        const view = window.transcend?.getViewState?.();
+        return typeof view === 'string' && view !== 'Hidden' && view !== 'Closed';
+    },
+    // closing via the API emits view-state-change, which page scripts may wait for before unlocking the page
+    EVAL_TRANSCEND_HIDE: () => {
+        if (typeof window.transcend?.hideConsentManager !== 'function') return false;
+        window.transcend.hideConsentManager();
+        return true;
+    },
     // Same handler the banner buttons call; which button refuses differs per template.
     EVAL_TRUSTCOMMANDER_BANNER_SHOWN: () => {
         const wrapper = document.getElementById('tc-privacy-wrapper');
